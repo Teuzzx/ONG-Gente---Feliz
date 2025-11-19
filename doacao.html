@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doações - ONG Gente Feliz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="index.html">ONG Gente Feliz</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Início</a></li>
+                <li class="nav-item"><a href="missao.html" class="nav-link">Missão</a></li>
+                <li class="nav-item"><a href="projetos.html" class="nav-link">Projetos</a></li>
+                <li class="nav-item"><a href="doacao.html" class="nav-link active">Doações</a></li>
+                <li class="nav-item"><a href="voluntariado.html" class="nav-link">Voluntariado</a></li>
+                <li class="nav-item"><a href="transparencia.html" class="nav-link">Transparência</a></li>
+                <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
+                <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero hero-secondary">
+        <div class="hero-content">
+            <h1 class="hero-title">Faça uma Doação</h1>
+            <p class="hero-subtitle">Sua contribuição faz a diferença na vida de muitas pessoas</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="container donation-container">
+        <!-- Seção de Introdução -->
+        <section class="donation-intro fade-in">
+            <h2 class="section-title">Por que Doar?</h2>
+            <p>Cada doação, por menor que seja, contribui para transformar vidas e comunidades. Sua generosidade nos permite continuar nossos projetos de educação, saúde, alimentação e desenvolvimento social.</p>
+        </section>
+
+        <!-- Fluxo de Doação Centralizado -->
+        <section class="donation-flow">
+            <div class="donation-card">
+                <!-- Etapa 1: Seleção de Valor e Método -->
+                <div class="donation-step" id="step1">
+                    <h2 class="step-title">Etapa 1: Selecione o Valor e Método de Pagamento</h2>
+                    
+                    <!-- Seleção de Valor -->
+                    <div class="donation-section">
+                        <h3 class="subsection-title">Escolha o Valor da Doação</h3>
+                        <div class="donation-amounts">
+                            <button class="amount-btn" data-value="25">R$ 25</button>
+                            <button class="amount-btn" data-value="50">R$ 50</button>
+                            <button class="amount-btn" data-value="100">R$ 100</button>
+                            <button class="amount-btn" data-value="250">R$ 250</button>
+                        </div>
+                        <div class="custom-amount">
+                            <label for="customAmount">Ou digite outro valor (R$):</label>
+                            <input type="number" id="customAmount" placeholder="Digite o valor" min="1" step="0.01">
+                        </div>
+                    </div>
+
+                    <!-- Seleção de Método de Pagamento -->
+                    <div class="donation-section">
+                        <h3 class="subsection-title">Escolha o Método de Pagamento</h3>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="pix" checked>
+                                <span class="payment-label">
+                                    <span class="payment-icon">📱</span>
+                                    <span class="payment-text">
+                                        <strong>PIX (Único método agora)</strong>
+                                        <small>Rápido e seguro</small>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botão para Próxima Etapa -->
+                    <button class="btn btn-primary btn-large" id="nextStep1">Continuar para Dados Pessoais</button>
+                </div>
+
+                <!-- Etapa 2: Dados Pessoais -->
+                <div class="donation-step hidden" id="step2">
+                    <h2 class="step-title">Etapa 2: Dados Pessoais</h2>
+                    
+                    <div class="donation-summary">
+                        <p><strong>Valor da Doação:</strong> <span id="summaryAmount">R$ 0,00</span></p>
+                        <p><strong>Método de Pagamento:</strong> <span id="summaryMethod">-</span></p>
+                    </div>
+
+                    <form class="donation-form" id="donationForm">
+                        <div class="form-group">
+                            <label for="donorName">Nome Completo *</label>
+                            <input type="text" id="donorName" name="donorName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorEmail">Email *</label>
+                            <input type="email" id="donorEmail" name="donorEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorPhone">Telefone/WhatsApp *</label>
+                            <input type="tel" id="donorPhone" name="donorPhone" placeholder="(XX) XXXXX-XXXX" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="backStep2">Voltar</button>
+                            <button type="submit" class="btn btn-primary btn-large">Ir para Pagamento</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Etapa 3: Pagamento com QR Code -->
+                <div class="donation-step hidden" id="step3">
+                    <h2 class="step-title">Etapa 3: Confirmação de Pagamento</h2>
+                    
+                    <div class="payment-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Doador:</span>
+                            <span class="summary-value" id="paymentDonorName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Email:</span>
+                            <span class="summary-value" id="paymentDonorEmail">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Telefone:</span>
+                            <span class="summary-value" id="paymentDonorPhone">-</span>
+                        </div>
+                        <div class="summary-item highlight">
+                            <span class="summary-label">Valor:</span>
+                            <span class="summary-value" id="paymentAmount">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- QR Code PIX (Simulado) -->
+                    <div class="pix-payment" id="pixPayment" style="display: none;">
+                        <h3 class="payment-method-title">Escaneie o QR Code para Pagar</h3>
+                        
+                        <div class="qr-code-container">
+                            <div id="qrCode"></div>
+                        </div>
+
+                        <div class="pix-key-section">
+                            <h4>Ou copie a chave PIX:</h4>
+                            <div class="pix-key-box">
+                                <input type="text" id="pixKey" value="00020126580014br.gov.bcb.pix0136a8c5c41-e0b1-46e5-a028-ea928d12d5f5520400005303986540510.005802BR5913ONG GENTE FELIZ6009FORTALEZA62410503***63041D3D" readonly>
+                                <button type="button" class="btn btn-small" id="copyPixKey">Copiar</button>
+                            </div>
+                        </div>
+
+                        <!-- Contagem Regressiva -->
+                        <div class="countdown-section">
+                            <p class="countdown-label">Tempo para completar o pagamento:</p>
+                            <div class="countdown" id="countdown">
+                                <span class="countdown-time" id="countdownTime">05:00</span>
+                            </div>
+                            <p class="countdown-warning" id="countdownWarning"></p>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-large" id="confirmPayment">Confirmar Pagamento</button>
+                    </div>
+
+                    <!-- Cartão de Crédito (Simulado) -->
+                    <div class="card-payment" id="cardPayment" style="display: none;">
+                        <h3 class="payment-method-title">Dados do Cartão</h3>
+                        <form class="card-form">
+                            <div class="form-group">
+                                <label for="cardNumber">Número do Cartão</label>
+                                <input type="text" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardExpiry">Validade</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardCvv">CVV</label>
+                                    <input type="text" id="cardCvv" placeholder="XXX" maxlength="3">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-large" id="confirmCardPayment">Confirmar Pagamento</button>
+                        </form>
+                    </div>
+
+                    <!-- Transferência Bancária (Simulada) -->
+                    <div class="transfer-payment" id="transferPayment" style="display: none;">
+                        <h3 class="payment-method-title">Dados para Transferência</h3>
+                        <div class="bank-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Banco:</span>
+                                <span class="detail-value">Banco do Brasil</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Agência:</span>
+                                <span class="detail-value">1234-5</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Conta:</span>
+                                <span class="detail-value">123456-7</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Titulário:</span>
+                                <span class="detail-value">ONG Gente Feliz</span>
+                            </div>
+                            <div class="detail-item highlight">
+                                <span class="detail-label">Valor:</span>
+                                <span class="detail-value" id="transferAmount">R$ 0,00</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-large" id="confirmTransferPayment">Confirmar Transferência</button>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" id="backStep3">Voltar</button>
+                </div>
+
+                <!-- Etapa 4: Sucesso -->
+                <div class="donation-step hidden" id="step4">
+                    <div class="success-message">
+                        <div class="success-icon">✓</div>
+                        <h2>Doação Realizada com Sucesso!</h2>
+                        <p>Obrigado por sua generosidade! Sua doação foi confirmada e um e-mail de confirmação foi enviado para <strong id="successEmail">-</strong>.</p>
+                        <p>Um e-mail de notificação também foi enviado para <strong id="orgEmailDisplay">mateusvictorsantos02@gmail.com</strong> para registro e transparência.</p>
+                        
+                        <div class="success-details">
+                            <h3>Detalhes da Doação:</h3>
+                            <div class="detail-item">
+                                <span class="detail-label">Doador:</span>
+                                <span class="detail-value" id="successDonorName">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Valor:</span>
+                                <span class="detail-value" id="successAmount">R$ 0,00</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Data:</span>
+                                <span class="detail-value" id="successDate">-</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" id="newDonation">Fazer Outra Doação</button>
+                        <a href="index.html" class="btn btn-secondary">Voltar ao Início</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informações Adicionais -->
+        <section class="donation-info fade-in">
+            <h2 class="section-title">Informações Importantes</h2>
+            <div class="info-grid">
+                <div class="info-card mvv-card">
+                    <div class="mvv-icon">🔒</div>
+                    <h3>Segurança</h3>
+                    <p>Suas informações são protegidas e utilizadas apenas para confirmação da doação.</p>
+                </div>
+                <div class="info-card mvv-card">
+                    <div class="mvv-icon">📧</div>
+                    <h3>Comprovante</h3>
+                    <p>Você receberá um comprovante de doação por e-mail para seus registros.</p>
+                </div>
+                <div class="info-card mvv-card">
+                    <div class="mvv-icon">🎯</div>
+                    <h3>Transparência</h3>
+                    <p>Saiba como sua doação é utilizada em nossos projetos sociais.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="missao.html">Missão</a></li>
+                    <li><a href="projetos.html">Projetos</a></li>
+                    <li><a href="doacao.html">Doações</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Mais</h4>
+                <ul>
+                    <li><a href="voluntariado.html">Voluntariado</a></li>
+                    <li><a href="transparencia.html">Transparência</a></li>
+                    <li><a href="noticias.html">Notícias</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/p/DHWo17_yorM/?igsh=MXkwam1sb2xkMm1tdA==" target="_blank" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Facebook</a>
+                    <a href="#" class="social-icon">Twitter</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>WhatsApp: <a href="https://wa.me/5589990016010">89 9900-1601</a></p>
+                <p>Email: mateusvictorsantos02@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ONG Gente Feliz. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5589990016010" class="whatsapp-btn" target="_blank" title="Fale conosco no WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339.4 55.6 283.8 32 224 32c-123.7 0-224 100.3-224 224 0 40.1 10.2 79.5 29.7 114.8L0 480l117.7-30.9c32.4 17.7 69.4 27 106.3 27h.1c123.7 0 224-100.3 224-224 0-59.8-23.6-115.4-65.1-156.9zM224 432c-33.4 0-65.4-9.8-93.3-28.3L120 400l-48 12.6 13.7-49.1c-20.8-32.2-32-70.8-32-110.5 0-96.9 78.7-175.6 175.6-175.6 47.9 0 93.2 18.7 127.4 52.9 34.2 34.2 52.9 79.5 52.9 127.4 0 96.9-78.7 175.6-175.6 175.6zm126.3-107.2c-1.7-1.1-10.9-5.7-15.8-7.5-4.8-1.8-8.3-2.7-11.8 2.7-3.5 5.3-13.3 15.8-16.2 19.1-2.9 3.4-5.8 3.8-10.7 1.1-4.8-2.7-20.4-7.5-38.9-24-14.3-13.6-24-30.4-26.9-35.8-2.9-5.3-.3-8.1 2.4-10.6 2.6-2.5 5.8-6.9 8.7-10.4 2.9-3.5 3.8-5.8 5.8-9.7 1.9-3.9.9-7.3-.5-10.2-1.4-2.9-11.1-26.6-15.2-36.4-4.1-9.8-8.2-8.5-11.1-8.5-2.9 0-6.2-.4-9.5-.4-3.2 0-8.7 1.2-13.3 5.8-4.6 4.6-17.7 17.2-17.7 41.9 0 24.7 18.1 48.5 20.6 51.7 2.5 3.2 34.2 55.6 83.1 76.1 48.9 20.5 58.5 17.2 65.4 16.2 7-1.1 22.2-9 25.3-17.8 3.1-8.8 3.1-16.4 2.2-17.8-1.1-1.4-4.3-2.2-9.1-4.7z"/></svg>
+    </a>
+
+    <script type="module" src="js/script.js"></script>
+    <script src="js/donation-flow.js"></script>
+</body>
+</html>

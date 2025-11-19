@@ -1,0 +1,1802 @@
+/* ===========================
+   VARIÁVEIS E RESET
+   =========================== */
+
+:root {
+    /* Paleta de Cores Baseada no Logo: Azul Suave e Preto */
+    --primary-color: #00BCD4; /* Ciano Vibrante (Para Ação/Destaque) */
+    --secondary-color: #212121; /* Preto/Cinza Escuro (Para Texto/Fundo Escuro) */
+    --accent-color: #FF5722; /* Laranja/Vermelho (Para Alerta/Detalhe) */
+    --light-blue: #E0F7FA; /* Azul Suave (Fundo de Seções) */
+    --background-color: #FFFFFF; /* Fundo Principal Branco */
+    --text-color: #212121;
+    --light-gray: #F5F5F5;
+    --white: #FFFFFF;
+    --transition: all 0.3s ease;
+    --border-radius: 12px; /* Aumentado para um visual mais moderno */
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Sombra mais suave e profissional */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.7; /* Aumentado para melhor legibilidade */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+}
+
+/* ===========================
+   CONTAINER
+   =========================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===========================
+   NAVEGAÇÃO
+   =========================== */
+
+.navbar {
+    background-color: var(--white);
+    color: var(--secondary-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo a {
+    color: var(--secondary-color);
+    font-size: 1.8rem; /* Aumentado */
+    font-weight: 800;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    transition: var(--transition);
+}
+
+.navbar-logo a:hover {
+    color: var(--primary-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem; /* Aumentado */
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 600;
+    padding: 5px 0;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 3px;
+    background: var(--primary-color);
+    transition: width 0.3s;
+    margin-top: 5px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* Menu Mobile */
+@media (max-width: 992px) {
+    .nav-menu {
+        position: fixed;
+        top: 70px; /* Altura da navbar */
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--secondary-color);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding: 2rem 0;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .nav-link {
+        color: var(--white);
+        font-size: 1.5rem;
+        padding: 15px 0;
+    }
+
+    .nav-link::after {
+        background: var(--primary-color);
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ===========================
+   HERO SECTION
+   =========================== */
+
+.hero {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+    color: var(--text-color);
+    padding: 120px 20px;
+    text-align: center;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInDown 0.8s ease;
+}
+
+.hero-secondary {
+    min-height: 350px;
+    padding: 80px 20px;
+    background: var(--light-blue);
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--secondary-color);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    opacity: 0.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+}
+
+/* ===========================
+   BOTÕES
+   =========================== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 50px; /* Botões mais arredondados */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #00ACC1; /* Tom mais escuro */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.6);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(33, 33, 33, 0.2);
+}
+
+.btn-secondary:hover {
+    background-color: #424242;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(33, 33, 33, 0.4);
+}
+
+.btn-small {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+}
+
+/* Estado desabilitado para botões */
+.btn[disabled],
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Spinner simples para indicar carregamento em botões */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===========================
+   CONTADORES
+   =========================== */
+
+.counters {
+    background-color: var(--white);
+    padding: 80px 20px 60px;
+    margin-top: -80px; /* Subir para sobrepor o hero */
+    position: relative;
+    z-index: 10;
+}
+
+.counters-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.counter-card {
+    text-align: center;
+    padding: 1rem;
+    transition: var(--transition);
+}
+
+.counter-card:hover {
+    transform: scale(1.05);
+}
+
+.counter-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.counter-label {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===========================
+   SEÇÕES
+   =========================== */
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: var(--secondary-color);
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 5px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* ===========================
+   NEWS PREVIEW
+   =========================== */
+
+.news-preview {
+    background-color: var(--light-gray);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.news-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+    border-top: 5px solid var(--primary-color);
+}
+
+.news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.news-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.08);
+}
+
+.news-content {
+    padding: 1.5rem;
+}
+
+.news-date {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.news-title {
+    font-size: 1.5rem;
+    margin: 0.5rem 0 1rem;
+    color: var(--secondary-color);
+    line-height: 1.3;
+}
+
+.news-excerpt {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.read-more {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.read-more:hover {
+    color: var(--secondary-color);
+}
+
+/* ===========================
+   IMPACT SECTION
+   =========================== */
+
+.impact {
+    background-color: var(--white);
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.impact-card {
+    background: var(--light-blue);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    border-bottom: 4px solid var(--primary-color);
+}
+
+.impact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.impact-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.impact-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.5rem;
+}
+
+.impact-card p {
+    color: #444;
+    font-size: 1rem;
+}
+
+/* ===========================
+   CTA FINAL
+   =========================== */
+
+.cta-final {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.cta-final h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+}
+
+.cta-final p {
+    font-size: 1.3rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+/* ===========================
+   MISSÃO, VISÃO, VALORES
+   =========================== */
+
+.mvv-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mvv-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.mvv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.mvv-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.mvv-card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.values-list {
+    list-style: none;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.values-list li {
+    margin: 1rem 0;
+    color: #444;
+    font-size: 1.1rem;
+    position: relative;
+}
+
+.values-list li::before {
+    content: '✅';
+    position: absolute;
+    left: -20px;
+    color: var(--primary-color);
+}
+
+/* ===========================
+   HISTORY SECTION
+   =========================== */
+
+.history-section {
+    padding: 60px 20px;
+    background-color: var(--light-gray);
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: var(--border-radius);
+}
+
+.history-content p {
+    margin-bottom: 1.5rem;
+    color: #444;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* ===========================
+   TEAM SECTION
+   =========================== */
+
+.team-section {
+    padding: 80px 20px;
+    background-color: var(--white);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-card {
+    text-align: center;
+    background: var(--light-gray);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.team-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 5px solid var(--primary-color);
+}
+
+.team-card h3 {
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.3rem;
+}
+
+.team-role {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.team-bio {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ===========================
+   NUMBERS SECTION
+   =========================== */
+
+.numbers-section {
+    padding: 80px 20px;
+    background-color: var(--light-blue);
+}
+
+.numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.number-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.number-item:hover {
+    transform: scale(1.05);
+}
+
+.number-big {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.number-item p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* ===========================
+   FORMULÁRIOS (Geral)
+   =========================== */
+
+.form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+/* ===========================
+   PÁGINA DE DOAÇÃO
+   =========================== */
+
+.donation-section {
+    padding: 80px 20px;
+    background-color: var(--light-gray);
+}
+
+.donation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+@media (max-width: 992px) {
+    .donation-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.donation-options {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.donation-options h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.amount-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.amount-btn {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: 2px solid var(--primary-color);
+    background: var(--white);
+    color: var(--primary-color);
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.1rem;
+}
+
+.amount-btn:hover, .amount-btn.active {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.custom-amount-group {
+    margin-top: 1rem;
+}
+
+.custom-amount-group input {
+    border: 2px solid var(--primary-color);
+}
+
+.payment-method-selection {
+    margin-top: 2rem;
+}
+
+.payment-method-selection h4 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.method-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.method-card.active {
+    border-color: var(--primary-color);
+    background: var(--light-blue);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+}
+
+.method-card input[type="radio"] {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary-color);
+}
+
+.method-card label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+}
+
+.pix-details {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pix-details h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+#pix-qr-code {
+    margin: 20px auto;
+    padding: 10px;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    max-width: 250px;
+}
+
+#pix-qr-code canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pix-key-info {
+    background: var(--light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.pix-key-info p {
+    margin: 5px 0;
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.pix-key-info strong {
+    color: var(--primary-color);
+}
+
+.copy-pix-btn {
+    margin-top: 15px;
+    width: 100%;
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+.copy-pix-btn:hover {
+    background-color: #E64A19;
+}
+
+/* ===========================
+   PÁGINA DE VOLUNTARIADO
+   =========================== */
+
+.voluntariado-section {
+    padding: 80px 20px;
+    background-color: var(--light-blue);
+}
+
+.voluntariado-section h2 {
+    color: var(--secondary-color);
+}
+
+.voluntariado-content {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.voluntariado-content p {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 2rem;
+}
+
+.success-message {
+    padding: 30px;
+    background: #E8F5E9; /* Verde suave */
+    border: 2px solid #4CAF50; /* Verde */
+    color: #1B5E20; /* Verde escuro */
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 20px;
+    display: none;
+}
+
+/* ===========================
+   RODAPÉ
+   =========================== */
+
+.footer {
+    background-color: var(--secondary-color);
+    color: var(--light-gray);
+    padding: 60px 20px 20px;
+    font-size: 0.95rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #444;
+}
+
+.footer-section h4 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    color: var(--light-gray);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    display: inline-block;
+    color: var(--white);
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.social-icon:hover {
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    color: #999;
+}
+
+/* ===========================
+   BOTÃO WHATSAPP FLUTUANTE
+   =========================== */
+
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: var(--white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+}
+
+.whatsapp-btn svg {
+    fill: var(--white);
+    width: 30px;
+    height: 30px;
+}
+
+/* ===========================
+   ANIMAÇÕES
+   =========================== */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Additional reveal variants */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .counters-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .counter-number {
+        font-size: 2.5rem;
+    }
+
+    .news-grid, .impact-grid, .team-grid, .numbers-grid, .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .mvv-section {
+        grid-template-columns: 1fr;
+    }
+
+    .mvv-card {
+        margin-bottom: 1rem;
+    }
+
+    .cta-final h2 {
+        font-size: 2rem;
+    }
+
+    .whatsapp-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+
+/* ===========================
+   PÁGINA DE DOAÇÕES - FLUXO PROFISSIONAL
+   =========================== */
+
+.donation-container {
+    padding: 60px 20px;
+}
+
+.donation-intro {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.donation-intro p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Fluxo de Doação */
+.donation-flow {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 80px;
+}
+
+.donation-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 50px;
+    max-width: 700px;
+    width: 100%;
+}
+
+.donation-step {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.donation-step.hidden {
+    display: none !important;
+}
+
+.step-title {
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    text-align: center;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+}
+
+.donation-section {
+    margin-bottom: 40px;
+}
+
+.subsection-title {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Seleção de Valores */
+.donation-amounts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.amount-btn {
+    padding: 15px 20px;
+    border: 2px solid var(--primary-color);
+    background: var(--white);
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.amount-btn:hover {
+    background-color: var(--light-blue);
+    transform: translateY(-2px);
+}
+
+.amount-btn.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Valor Customizado */
+.custom-amount {
+    background: var(--light-gray);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.custom-amount label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.custom-amount input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.custom-amount input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+}
+
+/* Métodos de Pagamento */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"] {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.payment-label {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"]:checked + .payment-label {
+    border-color: var(--primary-color);
+    background-color: var(--light-blue);
+}
+
+.payment-icon {
+    font-size: 1.8rem;
+    margin-right: 15px;
+}
+
+.payment-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-text strong {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.payment-text small {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* Resumo de Doação */
+.donation-summary {
+    background: var(--light-blue);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.donation-summary p {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.donation-summary strong {
+    color: var(--primary-color);
+}
+
+/* Formulário de Doação */
+.donation-form {
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Roboto', sans-serif;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+/* Resumo de Pagamento */
+.payment-summary {
+    background: var(--light-gray);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 2px solid var(--primary-color);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 1rem;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item.highlight {
+    background: var(--light-blue);
+    padding: 12px;
+    margin: 0 -12px;
+    border-radius: 6px;
+    font-weight: 600;
+    border-bottom: none !important;
+}
+
+.summary-label {
+    color: #666;
+    font-weight: 600;
+}
+
+.summary-value {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Pagamento PIX */
+.pix-payment {
+    text-align: center;
+}
+
+.payment-method-title {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.qr-code-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+    padding: 20px;
+    background: var(--light-gray);
+    border-radius: 12px;
+}
+
+.qr-code-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.pix-key-section {
+    background: var(--light-blue);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.pix-key-section h4 {
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.pix-key-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.pix-key-box input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    background: var(--white);
+}
+
+/* Contagem Regressiva */
+.countdown-section {
+    background: #FFF3E0;
+    border: 2px solid var(--accent-color);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.countdown-label {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    display: block;
+    font-weight: 600;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.countdown-time {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 5px;
+}
+
+.countdown-warning {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Pagamento com Cartão */
+.card-payment {
+    text-align: left;
+}
+
+.card-form {
+    background: var(--light-gray);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Transferência Bancária */
+.transfer-payment {
+    text-align: left;
+}
+
+.bank-details {
+    background: var(--light-gray);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 1rem;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item.highlight {
+    background: var(--light-blue);
+    padding: 15px;
+    margin: 0 -15px;
+    border-radius: 6px;
+    font-weight: 600;
+    border-bottom: none !important;
+}
+
+.detail-label {
+    color: #666;
+    font-weight: 600;
+}
+
+.detail-value {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Mensagem de Sucesso */
+.success-message {
+    background: #E8F5E9;
+    border: 3px solid #4CAF50;
+    border-radius: var(--border-radius);
+    padding: 40px;
+    text-align: center;
+    color: #1B5E20;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.success-message h2 {
+    font-size: 2rem;
+    color: #2E7D32;
+    margin-bottom: 15px;
+}
+
+.success-message p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.success-details {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+    text-align: left;
+    border: 1px solid #C8E6C9;
+}
+
+.success-details h3 {
+    color: #2E7D32;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.success-details .detail-item {
+    border-bottom: 1px solid #E0E0E0;
+}
+
+/* Informações Adicionais */
+.donation-info {
+    margin-top: 80px;
+    padding-top: 60px;
+    border-top: 2px solid var(--light-gray);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.info-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.info-card .mvv-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Botões */
+.btn-large {
+    padding: 15px 40px !important;
+    font-size: 1.1rem !important;
+    width: 100%;
+}
+
+.btn-small {
+    padding: 8px 16px !important;
+    font-size: 0.9rem !important;
+}
+
+/* Responsividade para Doações */
+@media (max-width: 768px) {
+    .donation-card {
+        padding: 30px;
+    }
+
+    .step-title {
+        font-size: 1.5rem;
+    }
+
+    .donation-amounts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .pix-key-box {
+        flex-direction: column;
+    }
+
+    .pix-key-box input {
+        width: 100%;
+    }
+
+    .countdown-time {
+        font-size: 2rem;
+    }
+
+    .payment-summary {
+        padding: 15px;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .success-message {
+        padding: 25px;
+    }
+
+    .success-message h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

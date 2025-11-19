@@ -1,0 +1,57 @@
+{
+    "ong_name": "ONG Gente Feliz",
+    "contact": {
+        "whatsapp": "5589990016010",
+        "phone_display": "89 9900-1601",
+        "email": "mateusvictorsantos02@gmail.com",
+        "address": "Rua da Esperança, 123, Cidade Feliz - UF"
+    },
+    "pix_info": {
+        "key_type": "CNPJ",
+        "key_value": "00.000.000/0001-00",
+        "recipient": "ONG Gente Feliz",
+        "city": "CIDADE FELIZ",
+        "message": "Doação para a ONG Gente Feliz"
+    },
+    "counters": [
+        {"target": 150, "label": "Projetos Ativos"},
+        {"target": 5000, "label": "Voluntários"},
+        {"target": 2500000, "label": "Vidas Impactadas"},
+        {"target": 8, "label": "Anos de Atuação"}
+    ],
+    "news": [
+        {
+            "id": 1,
+            "date": "15 de Novembro, 2025",
+            "title": "Novo Projeto de Educação Lançado",
+            "excerpt": "Iniciamos um novo programa de educação digital para crianças em comunidades carentes...",
+            "image": "images/news1.jpg"
+        },
+        {
+            "id": 2,
+            "date": "10 de Novembro, 2025",
+            "title": "Campanha de Arrecadação Atinge Meta",
+            "excerpt": "Com a ajuda de nossos doadores, conseguimos arrecadar 100 mil reais para o projeto de saúde...",
+            "image": "images/news2.jpg"
+        },
+        {
+            "id": 3,
+            "date": "5 de Novembro, 2025",
+            "title": "Voluntários Recebem Treinamento",
+            "excerpt": "Nossos voluntários participaram de um treinamento intensivo para melhorar a qualidade dos serviços...",
+            "image": "images/news3.jpg"
+        }
+    ],
+    "impact_areas": [
+        {"icon": "🎓", "title": "Educação", "description": "Fornecemos educação de qualidade a crianças e adolescentes em situação de vulnerabilidade."},
+        {"icon": "🏥", "title": "Saúde", "description": "Oferecemos acesso a serviços de saúde básicos para comunidades carentes."},
+        {"icon": "💼", "title": "Emprego", "description": "Treinamos e capacitamos pessoas para o mercado de trabalho."},
+        {"icon": "🏠", "title": "Moradia", "description": "Ajudamos famílias a conseguir um lar digno e seguro."}
+    ],
+    "team": [
+        {"name": "Mateus Victor dos Santos Alves", "role": "Fundador e Diretor Executivo", "bio": "Apaixonado por transformação social, lidera a ONG com visão estratégica e dedicação.", "image": "images/team1.jpg"},
+        {"name": "Maria Silva", "role": "Coordenadora de Projetos", "bio": "Responsável pela execução e acompanhamento de todos os projetos da organização.", "image": "images/team2.jpg"},
+        {"name": "João Santos", "role": "Gestor Financeiro", "bio": "Garante transparência e eficiência na gestão dos recursos da ONG.", "image": "images/team3.jpg"},
+        {"name": "Ana Costa", "role": "Responsável de Comunicação", "bio": "Mantém a comunidade informada sobre nossas ações e impacto.", "image": "images/team4.jpg"}
+    ]
+}

@@ -1,0 +1,10 @@
+{
+  "volunteers": [],
+  "donations": [],
+  "payments": [],
+  "sequences": {
+    "volunteers": 1,
+    "donations": 1,
+    "payments": 1
+  }
+}
